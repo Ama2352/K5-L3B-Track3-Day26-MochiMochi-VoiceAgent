@@ -1,0 +1,20 @@
+[
+  {"question": "mấy giờ thư viện mở cửa", "expect": "Giờ mở cửa thư viện?"},
+  {"question": "ngày lễ thư viện có mở không", "expect": "Thư viện có mở cửa ngày lễ không?"},
+  {"question": "lam the thu vien o dau", "expect": "Làm thẻ thư viện ở đâu?"},
+  {"question": "em bị mất thẻ thư viện rồi", "expect": "Mất thẻ thư viện thì làm thế nào?"},
+  {"question": "được mượn mấy cuốn sách", "expect": "Được mượn tối đa bao nhiêu cuốn sách?"},
+  {"question": "mượn sách được bao lâu", "expect": "Thời hạn mượn sách là bao lâu?"},
+  {"question": "muốn gia hạn sách", "expect": "Gia hạn sách như thế nào?"},
+  {"question": "trả sách trễ có bị phạt không", "expect": "Trả sách muộn bị phạt bao nhiêu?"},
+  {"question": "làm hỏng sách thì phải đền sao", "expect": "Làm mất hoặc hỏng sách thì sao?"},
+  {"question": "đặt phòng học nhóm", "expect": "Đặt phòng học nhóm ở đâu?"},
+  {"question": "wifi thư viện là gì", "expect": "Thư viện có wifi không?"},
+  {"question": "in tài liệu ở đâu", "expect": "In và photo tài liệu ở đâu?"},
+  {"question": "dùng cơ sở dữ liệu điện tử ở nhà", "expect": "Truy cập cơ sở dữ liệu điện tử từ nhà được không?"},
+  {"question": "mang đồ ăn vào được không", "expect": "Có được mang đồ ăn vào thư viện không?"},
+  {"question": "tủ gửi đồ ở đâu", "expect": "Gửi đồ cá nhân ở đâu?"},
+  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
+  {"question": "điểm chuẩn ngành công nghệ thông tin", "expect": null},
+  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+]
