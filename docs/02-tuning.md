@@ -47,7 +47,7 @@ quadrantChart
 | Tham số | Tác động | Gợi ý thử |
 | --- | --- | --- |
 | `VAD_STOP_SECS` | Chờ im lặng bao lâu mới coi là nói xong. Nhỏ: nhanh, dễ cắt lời. Lớn: chậm, tự nhiên hơn khi ngập ngừng | 0.3 / 0.6 / 1.0 |
-| `LLM_MODEL` | Model nhỏ ra token đầu nhanh hơn | `gpt-4.1-mini` vs `gpt-4.1`; `LLM_PROVIDER=anthropic` + `claude-haiku-5-5` |
+| `LLM_MODEL` | Model nhỏ ra token đầu nhanh hơn | `gpt-4.1-mini` vs `gpt-4.1` |
 | `LLM_MAX_TOKENS` | Câu trả lời dài → nói lâu, tốn tiền | 150 / 300 |
 | `KB_TOP_K` | Nhiều kết quả → prompt dài hơn, chậm hơn một chút | 1 / 3 |
 | `STT_PROVIDER=deepgram` | STT streaming, thường nhanh hơn | cần `DEEPGRAM_API_KEY` |
@@ -84,7 +84,7 @@ Kiểm tra nhanh một câu: `voice-agent ask "câu hỏi"` → xem điểm củ
 
 | Muốn | Đặt trong `.env` |
 | --- | --- |
-| Anthropic làm LLM | `LLM_PROVIDER=anthropic`, `LLM_MODEL=claude-haiku-5-5`, `ANTHROPIC_API_KEY=...` |
+| Anthropic làm LLM | `LLM_PROVIDER=anthropic`, `LLM_MODEL=` (để trống), `ANTHROPIC_API_KEY=...` |
 | Endpoint tương thích OpenAI (Groq, OpenRouter, Ollama local) | `LLM_BASE_URL=...`, `LLM_MODEL=...`, `OPENAI_API_KEY=<key của endpoint đó>` |
 | Deepgram STT | `STT_PROVIDER=deepgram`, `STT_MODEL=nova-3`, `DEEPGRAM_API_KEY=...` |
 | Cartesia TTS | `TTS_PROVIDER=cartesia`, `TTS_VOICE=<voice id UUID>`, `CARTESIA_API_KEY=...` |

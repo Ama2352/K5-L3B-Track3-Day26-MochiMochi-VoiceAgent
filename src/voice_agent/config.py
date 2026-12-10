@@ -26,7 +26,7 @@ API_KEY_ENV = {
 
 DEFAULT_MODELS = {
     ("llm", "openai"): "gpt-4.1-mini",
-    ("llm", "anthropic"): "claude-haiku-5-5",
+    ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
     ("stt", "openai"): "gpt-4o-transcribe",
     ("stt", "deepgram"): "nova-3",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
@@ -119,7 +119,7 @@ class AgentConfig:
         return {
             "agent": f"{self.agent_name} ({self.language})",
             "knowledge": str(self.knowledge_path),
-            "llm": f"{self.llm_provider}:{self.model_for('llm')}"
+            "llm": f"{self.llm_provider}:{self.model_for('llm') or 'default'}"
             + (f" @ {self.llm_base_url}" if self.llm_base_url else ""),
             "llm params": f"temperature={self.llm_temperature}, max_tokens={self.llm_max_tokens}",
             "stt": f"{self.stt_provider}:{self.model_for('stt') or 'default'}",
