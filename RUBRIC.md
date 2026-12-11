@@ -1,6 +1,6 @@
 # Tiêu chí chấm — Day 26 Voice Agent
 
-Thang điểm 100, cộng tối đa 10 điểm bonus.
+Thang điểm 100. Bonus tối đa 10 điểm, nhưng **tổng điểm sau khi cộng bonus không quá 100**.
 
 ## Phần bắt buộc (100 điểm)
 
@@ -17,7 +17,8 @@ Thang điểm 100, cộng tối đa 10 điểm bonus.
 ## Bonus (tối đa 10 điểm)
 
 Làm ít nhất một bài trong [`docs/advanced/`](docs/advanced/README.md), có code, test mới và số
-liệu trước/sau. Làm nhiều bài thì tổng bonus vẫn không quá 10 điểm.
+liệu trước/sau. Làm nhiều bài thì tổng bonus vẫn không quá 10 điểm. Bonus dùng để bù điểm bị mất
+ở phần bắt buộc; tổng điểm cuối cùng tối đa là 100.
 
 Bonus là điểm của bài lab, không phải điểm pitching hay phát biểu trên lớp.
 

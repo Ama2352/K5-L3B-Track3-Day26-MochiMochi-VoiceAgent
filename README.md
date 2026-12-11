@@ -219,8 +219,8 @@ Hướng dẫn đầy đủ và checklist: [`SUBMISSION.md`](SUBMISSION.md).
 
 ## Tiêu chí chấm
 
-100 điểm bắt buộc và tối đa 10 điểm bonus. Bảng điểm, bằng chứng cần có và các lỗi bị trừ điểm:
-[`RUBRIC.md`](RUBRIC.md).
+100 điểm bắt buộc và tối đa 10 điểm bonus, tổng điểm không quá 100. Bảng điểm, bằng chứng cần có
+và các lỗi bị trừ điểm: [`RUBRIC.md`](RUBRIC.md).
 
 ## Xử lý sự cố
 
