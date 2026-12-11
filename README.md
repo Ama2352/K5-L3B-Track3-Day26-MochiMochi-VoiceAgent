@@ -2,6 +2,16 @@
 
 Track 3A / 3B · Voice model & agent
 
+| | |
+| --- | --- |
+| Hình thức | **Cá nhân** hoặc **nhóm 2–3 người** |
+| Thời lượng | 4 giờ |
+| Deadline | **23h59 ngày làm lab (GMT+7)**, coach có thể gia hạn tối đa 48 giờ |
+| Nộp bài | **Mỗi cá nhân** tự nộp link repo lên LMS, kể cả khi làm nhóm |
+
+Tài liệu: [Checkpoints](CHECKPOINTS.md) · [Hướng dẫn nộp](SUBMISSION.md) ·
+[Tiêu chí chấm](RUBRIC.md) · [Quy định](RULES.md) · [Thông tin nhóm](TEAM.md)
+
 ## Mục tiêu
 
 Xây dựng một **voice agent hỏi đáp bằng tiếng Việt** chạy thời gian thực trên trình duyệt:
@@ -134,11 +144,22 @@ knowledge/faq.md   # tài liệu — bạn thay bằng domain của mình
 eval/questions.json
 ARCHITECTURE.md    # bạn hoàn thiện
 docs/EVALUATION.md # bạn hoàn thiện
+report/README.md   # bạn điền: link video demo, khai báo dùng AI
+TEAM.md            # bạn điền nếu làm nhóm
+CHECKPOINTS.md     # lộ trình CP1–CP5
+SUBMISSION.md      # cách đặt tên và nộp bài
+RUBRIC.md          # tiêu chí chấm
+RULES.md           # quy định
 ```
 
 ## 5. Bài tập
 
-Làm nhóm hoặc cá nhân. Fork repo, giữ nguyên tên repo.
+Làm cá nhân hoặc nhóm 2–3 người. Fork repo rồi **đổi tên** theo mẫu:
+
+- Cá nhân: `K5-<L3A/L3B>-Track3-Day26-HoTen-MSSV-VoiceAgent`
+- Nhóm: `K5-<L3A/L3B>-Track3-Day26-TenNhom-VoiceAgent`
+
+Chi tiết từng checkpoint (thời gian, sản phẩm, cách tự kiểm tra): [`CHECKPOINTS.md`](CHECKPOINTS.md).
 
 ```mermaid
 flowchart LR
@@ -159,17 +180,17 @@ flowchart LR
     class G,H done
 ```
 
-1. **Chạy baseline.** Cài đặt, chạy, hỏi 5 câu. Ghi lại vấn đề quan sát được.
-2. **Chọn domain.** Thay `knowledge/faq.md` bằng tài liệu thật của một domain (quy chế học vụ,
+1. **CP1 — Chạy baseline.** Cài đặt, chạy, hỏi 5 câu. Ghi lại vấn đề quan sát được.
+2. **CP2 — Chọn domain.** Thay `knowledge/faq.md` bằng tài liệu thật của một domain (quy chế học vụ,
    FAQ sản phẩm, hướng dẫn thủ tục…), **tối thiểu 15 mục**. Đổi `AGENT_NAME`,
    `AGENT_PERSONA`, `AGENT_GREETING` cho phù hợp.
-3. **Bộ đánh giá.** Viết lại `eval/questions.json`: tối thiểu 15 câu, trong đó ít nhất 3 câu ngoài
+3. **CP3 — Bộ đánh giá.** Viết lại `eval/questions.json`: tối thiểu 15 câu, trong đó ít nhất 3 câu ngoài
    phạm vi (`"expect": null`). Diễn đạt khác với heading (đồng nghĩa, không dấu, văn nói).
    `voice-agent eval` phải đạt ≥ 80%.
-4. **Tuning.** Thử ít nhất 3 cấu hình (VAD, model, voice, max tokens…). Đo latency và chất lượng,
+4. **CP4 — Tuning.** Thử ít nhất 3 cấu hình (VAD, model, voice, max tokens…). Đo latency và chất lượng,
    ghi vào `ARCHITECTURE.md` mục 4.
-5. **Đánh giá end-to-end.** Hỏi bằng giọng nói đủ bộ câu hỏi, điền `docs/EVALUATION.md` từ
-   transcript trong `logs/`.
+5. **CP5 — Đánh giá end-to-end và nộp bài.** Hỏi bằng giọng nói đủ bộ câu hỏi, điền
+   `docs/EVALUATION.md` từ transcript trong `logs/`, quay video demo.
 6. **Nâng cao (chọn ≥ 1, cộng điểm).** Xem [`docs/advanced/`](docs/advanced/).
 
 `pytest` và CI sẽ fail nếu knowledge base sai định dạng, eval không khớp KB, hoặc có key
@@ -183,23 +204,23 @@ voice-agent submission-check
 ```
 
 `submission-check` kiểm tra: `ARCHITECTURE.md` và `docs/EVALUATION.md` không còn `TODO`,
-KB ≥ 15 mục, eval ≥ 15 câu (≥ 3 ngoài phạm vi), retrieval ≥ 80%, `.env` không bị commit.
+KB ≥ 15 mục, eval ≥ 15 câu (≥ 3 ngoài phạm vi), retrieval ≥ 80%, `report/README.md` có link
+video Google Drive, `.env` không bị commit.
 
-Nộp: link repo (CI xanh) + video demo 1–2 phút (màn hình + tiếng) gồm ít nhất một câu trả lời
-đúng, một câu ngoài phạm vi bị từ chối và một lần ngắt lời bot.
+Cần nộp:
+
+1. Video demo 1–2 phút (màn hình + tiếng) gồm một câu trả lời đúng, một câu ngoài phạm vi bị từ
+   chối và một lần ngắt lời bot. Tải lên Google Drive, dán link vào `report/README.md`.
+2. **Mỗi cá nhân** tự nộp link repo (CI xanh) lên LMS trước **23h59 ngày làm lab (GMT+7)**.
 
 **Không** commit `.env`, API key, file ghi âm. Transcript chỉ đưa trích đoạn vào `EVALUATION.md`.
 
+Hướng dẫn đầy đủ và checklist: [`SUBMISSION.md`](SUBMISSION.md).
+
 ## Tiêu chí chấm
 
-| Thành phần | Trọng số |
-| --- | ---: |
-| Agent chạy được end-to-end, demo đủ 3 tình huống | 25% |
-| Grounding: trả lời đúng tài liệu, từ chối ngoài phạm vi, không bịa | 25% |
-| Tuning có số liệu: ≥ 3 cấu hình, latency đo thực tế, kết luận có lý do | 20% |
-| `ARCHITECTURE.md` + `EVALUATION.md` đầy đủ, khớp với code | 15% |
-| Chất lượng repo: test/CI xanh, không lộ secret, commit rõ ràng | 15% |
-| Bài nâng cao | +10% |
+100 điểm bắt buộc và tối đa 10 điểm bonus. Bảng điểm, bằng chứng cần có và các lỗi bị trừ điểm:
+[`RUBRIC.md`](RUBRIC.md).
 
 ## Xử lý sự cố
 

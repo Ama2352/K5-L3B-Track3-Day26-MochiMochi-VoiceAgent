@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 
@@ -19,6 +20,8 @@ MIN_KB_ENTRIES = 15
 MIN_EVAL_CASES = 15
 MIN_OUT_OF_SCOPE = 3
 MIN_EVAL_ACCURACY = 0.8
+VIDEO_REPORT = "report/README.md"
+DRIVE_FILE_LINK = re.compile(r"https://drive\.google\.com/(?:file/d/|open\?id=)[\w-]+")
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -121,6 +124,11 @@ def cmd_run(args: argparse.Namespace) -> int:
     return subprocess.call(cmd, env=os.environ.copy())
 
 
+def has_video_link(text: str) -> bool:
+    """Có link file Google Drive không (chỉ kiểm tra dạng link, không kiểm tra quyền xem)."""
+    return DRIVE_FILE_LINK.search(text) is not None
+
+
 def submission_checks() -> list[tuple[str, bool, str]]:
     """Checklist tự động trước khi nộp. Trả về (tên, pass?, chi tiết)."""
     checks: list[tuple[str, bool, str]] = []
@@ -133,6 +141,16 @@ def submission_checks() -> list[tuple[str, bool, str]]:
 
     doc_done("ARCHITECTURE.md")
     doc_done("docs/EVALUATION.md")
+
+    report = PROJECT_ROOT / VIDEO_REPORT
+    report_text = report.read_text(encoding="utf-8") if report.exists() else ""
+    checks.append(
+        (
+            f"{VIDEO_REPORT} có link video Google Drive",
+            has_video_link(report_text),
+            "chưa thấy link https://drive.google.com/file/d/...",
+        )
+    )
 
     try:
         cfg = load_config()
