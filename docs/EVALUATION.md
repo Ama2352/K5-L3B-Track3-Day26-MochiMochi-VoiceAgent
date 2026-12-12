@@ -10,12 +10,12 @@ Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu
 Dán kết quả dòng cuối của `voice-agent eval`:
 
 ```text
-Retrieval accuracy: 95% (20/21)
+Retrieval accuracy: 100% (21/21)
 ```
 
 Bộ câu hỏi gồm 17 câu trong phạm vi và 4 câu ngoài phạm vi (giá vàng, thời tiết, bảo hiểm
 y tế, trợ cấp thất nghiệp). Chạy với `knowledge/faq.md` gồm 20 mục BHXH tự nguyện,
-`KB_MIN_SCORE=0.2`.
+`KB_MIN_SCORE=0.21`. Ở ngưỡng ban đầu `0.20`, kết quả là 20/21.
 
 ## 2. Kết quả bằng giọng nói
 
@@ -51,7 +51,7 @@ Lỗi retrieval offline (chưa gồm lỗi STT/TTS, sẽ bổ sung sau khi hỏi
 | --- | --- | --- | --- | --- | --- |
 | 1 | "bảo hiểm xã hội tự nguyện nghĩa là gì" | Trả về mục lương hưu thay vì "BHXH tự nguyện là gì?" | Câu hỏi viết đầy đủ, FAQ chủ yếu viết tắt "BHXH" | Bổ sung cách viết đầy đủ trong FAQ | Đã sửa |
 | 2 | "phải đóng bao nhiêu năm mới có lương hưu" | Trả về mục "Lương hưu hằng tháng được tính thế nào?" | Nhầm mục lân cận, heading thiếu cụm "phải đóng" | Đổi heading thành "…thì phải đóng bao nhiêu năm?" và sửa `expect` | Đã sửa |
-| 3 | "mức đóng bảo hiểm y tế hộ gia đình là bao nhiêu" (ngoài phạm vi) | Khớp nhầm mục "Nhà nước có hỗ trợ tiền đóng…" (điểm 0,20) | Điểm bằng đúng ngưỡng `KB_MIN_SCORE=0.2` | Đề xuất nâng ngưỡng lên 0.21–0.22: thử offline đạt 21/21 | Chưa áp dụng |
+| 3 | "mức đóng bảo hiểm y tế hộ gia đình là bao nhiêu" (ngoài phạm vi) | Khớp nhầm mục "Nhà nước có hỗ trợ tiền đóng…" (điểm 0,20) | Điểm đạt ngưỡng ban đầu `KB_MIN_SCORE=0.20` | Nâng lên `0.21` và chạy lại offline | Đã sửa offline, chờ kiểm thử bằng giọng nói |
 
 ## 5. Trước/sau bonus C (đo latency tự động)
 

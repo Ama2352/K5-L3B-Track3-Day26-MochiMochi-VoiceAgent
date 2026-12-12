@@ -88,6 +88,9 @@ Kiểm tra nhanh một câu: `voice-agent ask "câu hỏi"` → xem điểm củ
 | Endpoint tương thích OpenAI (Groq, OpenRouter, Ollama local) | `LLM_BASE_URL=...`, `LLM_MODEL=...`, `OPENAI_API_KEY=<key của endpoint đó>` |
 | Deepgram STT | `STT_PROVIDER=deepgram`, `STT_MODEL=nova-3`, `DEEPGRAM_API_KEY=...` |
 | Cartesia TTS | `TTS_PROVIDER=cartesia`, `TTS_VOICE=<voice id UUID>`, `CARTESIA_API_KEY=...` |
+| DeepSeek LLM | `LLM_PROVIDER=deepseek`, `LLM_MODEL=deepseek-flash`, `DEEPSEEK_API_KEY=...` |
+| Gemini STT | `STT_PROVIDER=gemini`, `STT_MODEL=gemini-3.5-transcribe-live`, `GOOGLE_API_KEY=...` |
+| Gemini TTS | `TTS_PROVIDER=gemini`, `TTS_MODEL=gemini-3.8-flash-lite-tts`, `TTS_VOICE=Kore`, `GOOGLE_API_KEY=...` |
 
 Lưu ý: endpoint tương thích OpenAI phải hỗ trợ **function calling**, nếu không agent sẽ
 không gọi được `search_knowledge`. Kiểm tra từng provider có hỗ trợ tiếng Việt trước khi chọn.

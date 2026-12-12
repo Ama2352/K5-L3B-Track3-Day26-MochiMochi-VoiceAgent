@@ -28,12 +28,18 @@ def test_templates_only_have_unfilled_cells_not_instruction_todo():
         assert count_todos(head) == 0, rel
 
 
-def test_cli_output_survives_non_utf8_console(tmp_path):
+def test_cli_output_survives_non_utf8_console():
     """Redirect/pipe trên Windows (cp1252) không được làm CLI crash vì ký tự ✓ ✗."""
-    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "OPENAI_API_KEY": "sk-test-not-a-real-key"}
+    examples = ROOT / "docs" / "examples"
+    env = {
+        **os.environ,
+        "KNOWLEDGE_PATH": str(examples / "faq.example.md"),
+        "PYTHONIOENCODING": "cp1252",
+    }
     env.pop("PYTHONUTF8", None)
+    cases = examples / "questions.example.json"
     proc = subprocess.run(
-        [sys.executable, "-m", "voice_agent.cli", "eval"],
+        [sys.executable, "-m", "voice_agent.cli", "eval", "--path", str(cases)],
         cwd=ROOT,
         env=env,
         capture_output=True,
