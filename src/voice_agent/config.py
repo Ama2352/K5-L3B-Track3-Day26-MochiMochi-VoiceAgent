@@ -6,6 +6,7 @@ Module này thuần Python, không import Pipecat, để test nhanh và không c
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,7 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 LLM_PROVIDERS = ("openai", "anthropic", "deepseek")
 STT_PROVIDERS = ("openai", "deepgram", "gemini")
-TTS_PROVIDERS = ("openai", "cartesia", "gemini")
+TTS_PROVIDERS = ("openai", "cartesia", "gemini", "piper")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
@@ -85,7 +86,8 @@ class AgentConfig:
         return explicit or DEFAULT_MODELS.get((kind, provider), "")
 
     def required_providers(self) -> set[str]:
-        return {self.llm_provider, self.stt_provider, self.tts_provider}
+        """Return the selected providers that require API keys."""
+        return {self.llm_provider, self.stt_provider, self.tts_provider} & API_KEY_ENV.keys()
 
     def api_key(self, provider: str) -> str:
         return self.api_keys.get(provider, "")
@@ -110,6 +112,8 @@ class AgentConfig:
             errors.append(f"KNOWLEDGE_PATH không tồn tại: {self.knowledge_path}")
         if self.tts_provider == "cartesia" and not _looks_like_uuid(self.tts_voice):
             errors.append("TTS_VOICE với cartesia phải là voice id dạng UUID")
+        if self.tts_provider == "piper" and not re.fullmatch(r"[A-Za-z0-9_-]+", self.tts_voice):
+            errors.append("TTS_VOICE với piper phải là mã giọng, ví dụ vi_VN-vais1000-medium")
 
         for provider in sorted(self.required_providers()):
             env_name = API_KEY_ENV.get(provider)
@@ -157,7 +161,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         knowledge = PROJECT_ROOT / knowledge
 
     tts_provider = get("TTS_PROVIDER", "openai").lower() or "openai"
-    default_voice = "Kore" if tts_provider == "gemini" else "marin"
+    default_voice = {"gemini": "Kore", "piper": "vi_VN-vais1000-medium"}.get(tts_provider, "marin")
     cfg = AgentConfig(
         agent_name=get("AGENT_NAME", "Trợ lý Day 26"),
         language=get("AGENT_LANGUAGE", "vi") or "vi",

@@ -5,6 +5,13 @@ import pytest
 from voice_agent.config import ConfigError, load_config, mask_secret
 
 
+def test_piper_voice_uses_no_tts_api_key(base_env):
+    cfg = load_config({**base_env, "TTS_PROVIDER": "piper"})
+    cfg.validate()
+    assert cfg.tts_voice == "vi_VN-vais1000-medium"
+    assert cfg.required_providers() == {"openai"}
+    assert "PIPER_API_KEY" not in cfg.summary()
+
 def test_defaults_only_need_openai_key(base_env):
     cfg = load_config(base_env)
     cfg.validate()

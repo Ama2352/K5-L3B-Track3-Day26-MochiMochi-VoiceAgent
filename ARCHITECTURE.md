@@ -27,7 +27,7 @@ kết quả đo ở mục 4.
 | --- | --- | --- |
 | STT | Gemini `gemini-3.5-transcribe-live` | `AGENT_LANGUAGE=vi` |
 | LLM | DeepSeek `deepseek-flash` | `LLM_TEMPERATURE=0.3`, `LLM_MAX_TOKENS=300` |
-| TTS | Gemini `gemini-3.8-flash-tts` | `TTS_VOICE=Kore` |
+| TTS | Piper chạy trên máy | `TTS_VOICE=vi_VN-vais1000-medium`, `TTS_SPEED=1.0` |
 | Turn-taking | Silero VAD | `VAD_STOP_SECS=0.2`, `VAD_CONFIDENCE=0.7`, `ALLOW_INTERRUPTIONS=true` |
 | Tra cứu | FAQ Markdown | `KNOWLEDGE_PATH=knowledge/faq.md`, `KB_TOP_K=3`, `KB_MIN_SCORE=0.21` |
 
@@ -35,9 +35,9 @@ kết quả đo ở mục 4.
 văn bản. Model gọi `search_knowledge` trên hai câu trong bộ mẫu. Lượt trong phạm vi tìm được
 FAQ và có câu trả lời. Lượt ngoài phạm vi nhận `found=false` và từ chối theo system prompt.
 Bài kiểm tra này gọi API và hàm tra cứu trực tiếp. Cấu hình chạy hiện tại dùng
-`LLM_PROVIDER=deepseek`, `STT_PROVIDER=gemini` và `TTS_PROVIDER=gemini`.
-Gemini dùng `gemini-3.5-transcribe-live` để nhận dạng và `gemini-3.8-flash-tts` với giọng
-`Kore` để đọc câu trả lời. `voice-agent check --online` xác thực được cả hai provider.
+`LLM_PROVIDER=deepseek`, `STT_PROVIDER=gemini` và `TTS_PROVIDER=piper`.
+Gemini dùng `gemini-3.5-transcribe-live` để nhận dạng. Piper đọc trên CPU sau khi tải model
+tiếng Việt. `voice-agent check --online` xác thực DeepSeek và Gemini cho các phần dùng API.
 
 ## 3. Grounding và transcript
 
@@ -58,8 +58,7 @@ bảng dưới. Ghi lại chất lượng nghe, hiện tượng cắt lời và 
 Kiểm thử WebRTC bằng mic ảo trên Chromium gửi năm câu hỏi từ bộ mẫu. Có năm lượt STT và hai
 lượt trả lời được ghi sau lời chào. Một câu bị mất chủ ngữ ở đầu lượt. Flash-Lite TTS trả HTTP
 429 khi hết hạn mức miễn phí, nên cấu hình chạy được chuyển sang Flash TTS. Bản Flash đã phát
-được một lượt hỏi lại và một lượt từ chối câu hỏi về giá vàng qua WebRTC. Vẫn cần lặp lại năm
-câu bằng mic thật trước khi chốt CP1.
+được một lượt hỏi lại và một lượt từ chối câu hỏi về giá vàng qua WebRTC.
 
 Sau khi chuyển sang FAQ BHXH, một lượt hỏi về tỷ lệ đóng qua mic ảo đã gọi đúng mục FAQ và phát
 câu trả lời qua WebRTC. STT đọc sai từ viết tắt BHXH trong lượt này.
@@ -68,13 +67,18 @@ Trong lượt thử lại ở ngưỡng `0.21`, Chromium nhận được âm tha
 server ghi 2,56 giây từ lúc bộ gom lượt báo người dùng ngừng nói đến lúc transport báo bot bắt đầu
 nói. Đây là số đo trong pipeline, chưa gồm đoạn từ lúc dứt lời đến khi bộ gom lượt xác nhận và
 độ trễ phát ở trình duyệt. Mic ảo gửi năm câu và transcript ghi sáu lượt người dùng vì câu đầu
-bị tách đôi. Transcript ghi ba lượt trả lời. TTS trả HTTP 429 vì dự án chạm giới hạn 10 yêu
-cầu/ngày, nên chưa có đủ phản hồi giọng nói để điền bảng CP4.
+bị tách đôi. Transcript ghi ba lượt trả lời trước khi Gemini TTS trả HTTP 429 khi dự án chạm
+giới hạn 10 yêu cầu/ngày. Sau lần chạy này, nhóm chuyển TTS sang Piper để đo lại toàn bộ.
 
-**CP4.** Giữ nguyên năm câu dưới đây, người nói, thứ tự, thiết bị, mạng và nội dung FAQ giữa các
-cấu hình. Khởi động lại agent mỗi lần đổi cấu hình. Đo từ lúc người dùng ngừng nói đến lúc nghe âm
-thanh đầu tiên của bot. Dùng TTFB trong log để phân tích độ trễ từng dịch vụ. Ghi riêng lượt lỗi
-hoặc không có phản hồi. Bộ câu hỏi này dành cho tuning. QA có thể dùng bộ đánh giá đầy đủ cho CP5.
+Baseline Piper đã phát đủ năm câu trả lời qua WebRTC. Bốn câu đạt kỳ vọng. Câu hỏi về hồ sơ bị
+từ chối vì STT nghe từ viết tắt BHXH thành BHYT.
+
+**CP4.** Phát cùng năm tệp âm thanh dưới đây qua mic ảo Chromium theo cùng thứ tự. Mỗi cấu hình
+chạy riêng trên cùng máy Windows và cùng kết nối mạng. Đo trong Web Audio từ mẫu âm cuối của
+câu hỏi đến lúc phát hiện âm thanh đầu tiên từ luồng WebRTC trả về. Kiểm tra transcript và FAQ
+để chấm đúng/sai. Tính câu được trả lời đúng trong cửa sổ 24 giây từ lúc bắt đầu phát đầu vào.
+Đếm lượt bot bắt đầu đáp trước khi câu hỏi kết thúc hoặc câu bị tách thành nhiều lượt. Đây là
+phép thử tự động có âm thanh. QA có thể dùng bộ đánh giá đầy đủ để kiểm tra bằng mic thật.
 
 | Câu hỏi | Hành vi mong đợi |
 | --- | --- |
@@ -90,12 +94,17 @@ bảo hiểm y tế trong ba ngưỡng thử. Giữ ngưỡng này cố định 
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần người dùng bị cắt lời | Đúng / tổng |
 | --- | --- | --- | --- | --- |
-| 0 | Mặc định | Chưa đo | Chưa đo | Chưa đo |
-| 1 | `VAD_STOP_SECS=0.6` | Chưa đo | Chưa đo | Chưa đo |
-| 2 | `VAD_STOP_SECS=1.0` | Chưa đo | Chưa đo | Chưa đo |
-| 3 | `LLM_MAX_TOKENS=150` | Chưa đo | Chưa đo | Chưa đo |
+| 0 | Baseline Piper | 4,89 | 0 | 4/5 |
+| 1 | `VAD_STOP_SECS=0.6` | 4,78 | 0 | 4/5 |
+| 2 | `VAD_STOP_SECS=1.0` | 6,80 | 0 | 3/5 |
+| 3 | `LLM_MAX_TOKENS=150` | 6,18 | 0 | 4/5 |
 
-Chưa chốt cấu hình. Quyết định dựa trên độ chính xác, số lần cắt lời và độ trễ đo được.
+Chốt cấu hình **1**, với `VAD_STOP_SECS=0.6` và `LLM_MAX_TOKENS=300`. Đây là độ trễ trung bình
+thấp nhất quan sát được trong nhóm đạt 4/5, không ghi nhận lượt bị cắt. Chênh lệch với baseline
+là 0,11 giây trên năm câu, nên cần thêm lượt để xác nhận độ ổn định. Trong cả bốn cấu hình, STT
+nghe BHXH thành BHYT ở câu hồ sơ. Cấu hình 2 còn có một câu trả lời bắt đầu phát ở giây 10,84
+nhưng transcript chưa hoàn tất ở mốc chấm 24 giây. Cấu hình 3 giảm giới hạn token và có độ trễ
+trung bình cao hơn trong lần đo này.
 
 ## 5. Hành vi khi gặp lỗi
 
@@ -110,7 +119,8 @@ Chưa chốt cấu hình. Quyết định dựa trên độ chính xác, số l�
 ## 6. Tái lập
 
 Môi trường dùng Windows, Python 3.11 và `pipecat-ai` 1.18.0. Cài bằng
-`python -m pip install -e ".[dev]"`. Tạo `.env` từ `.env.example` và đặt các biến dưới đây.
+`python -m pip install -e ".[dev,local-tts]"`. Tạo `.env` từ `.env.example` và đặt các biến
+dưới đây.
 
 ```dotenv
 DEEPSEEK_API_KEY=
@@ -119,11 +129,15 @@ LLM_PROVIDER=deepseek
 LLM_MODEL=deepseek-flash
 STT_PROVIDER=gemini
 STT_MODEL=gemini-3.5-transcribe-live
-TTS_PROVIDER=gemini
-TTS_MODEL=gemini-3.8-flash-tts
-TTS_VOICE=Kore
+TTS_PROVIDER=piper
+TTS_MODEL=
+TTS_VOICE=vi_VN-vais1000-medium
 KB_MIN_SCORE=0.21
+VAD_STOP_SECS=0.6
+LLM_MAX_TOKENS=300
+ALLOW_INTERRUPTIONS=true
 ```
 
 Điền key trên máy, chạy `voice-agent check --online`, sau đó chạy `voice-agent run` và mở
-`http://localhost:7860/client`. Ghi điều kiện mạng và thiết bị cùng kết quả tuning.
+`http://localhost:7860/client`. Ở phiên đầu, Pipecat tải model Piper vào bộ nhớ đệm nếu chưa có.
+Ghi điều kiện mạng và thiết bị cùng kết quả tuning.

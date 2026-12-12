@@ -91,6 +91,7 @@ Kiểm tra nhanh một câu: `voice-agent ask "câu hỏi"` → xem điểm củ
 | DeepSeek LLM | `LLM_PROVIDER=deepseek`, `LLM_MODEL=deepseek-flash`, `DEEPSEEK_API_KEY=...` |
 | Gemini STT | `STT_PROVIDER=gemini`, `STT_MODEL=gemini-3.5-transcribe-live`, `GOOGLE_API_KEY=...` |
 | Gemini TTS | `TTS_PROVIDER=gemini`, `TTS_MODEL=gemini-3.8-flash-lite-tts`, `TTS_VOICE=Kore`, `GOOGLE_API_KEY=...` |
+| Piper TTS local | Cài `python -m pip install -e ".[local-tts]"`, đặt `TTS_PROVIDER=piper`, `TTS_MODEL=` và `TTS_VOICE=vi_VN-vais1000-medium`. Pipecat tải model ở lần đầu, các lần tổng hợp sau chạy trên máy. |
 
 Lưu ý: endpoint tương thích OpenAI phải hỗ trợ **function calling**, nếu không agent sẽ
 không gọi được `search_knowledge`. Kiểm tra từng provider có hỗ trợ tiếng Việt trước khi chọn.
