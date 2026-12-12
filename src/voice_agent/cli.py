@@ -24,6 +24,11 @@ VIDEO_REPORT = "report/README.md"
 DRIVE_FILE_LINK = re.compile(r"https://drive\.google\.com/(?:file/d/|open\?id=)[\w-]+")
 
 
+def count_todos(text: str) -> int:
+    """Số chỗ còn ``TODO`` chưa điền. Chữ ``TODO`` nằm trong dấu backtick chỉ là lời giải thích."""
+    return re.sub(r"`[^`\n]*`", "", text).count("TODO")
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     try:
         cfg = load_config()
@@ -136,7 +141,7 @@ def submission_checks() -> list[tuple[str, bool, str]]:
     def doc_done(rel: str) -> None:
         path = PROJECT_ROOT / rel
         text = path.read_text(encoding="utf-8") if path.exists() else ""
-        todos = text.count("TODO")
+        todos = count_todos(text)
         checks.append((f"{rel} đã hoàn thiện", bool(text) and todos == 0, f"còn {todos} TODO"))
 
     doc_done("ARCHITECTURE.md")
@@ -220,7 +225,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _use_utf8_output() -> None:
+    """Windows redirect/pipe dùng cp1252 sẽ crash khi in ✓ ✗ tiếng Việt; ép UTF-8."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _use_utf8_output()
     args = build_parser().parse_args(argv)
     return args.func(args)
 

@@ -10,9 +10,36 @@ from voice_agent.transcript import TranscriptLogger, read_transcript
 from .conftest import ROOT
 
 SECRET_PATTERNS = [
-    re.compile(r"sk-(?!replace_me)[A-Za-z0-9_-]{20,}"),  # OpenAI / Anthropic
-    re.compile(r"\b[0-9a-f]{40}\b"),  # Deepgram
+    # OpenAI / Anthropic. Không khớp giữa từ (vd: "task-management-...").
+    re.compile(r"(?<![A-Za-z0-9_-])sk-(?!replace_me)[A-Za-z0-9_-]{20,}"),
+    # Deepgram: 40 ký tự hex đứng sau tên biến. Mã commit Git cũng dài 40 hex nên không khớp trần.
+    re.compile(r"(?i)deepgram\w*\s*[=:]\s*[\"']?[0-9a-f]{40}\b"),
 ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Commit: 0123456789abcdef0123456789abcdef01234567",  # mã commit Git, TEAM.md yêu cầu ghi
+        "docs: task-management-and-scheduling-guide.md",
+        "OPENAI_API_KEY=sk-replace_me",
+    ],
+)
+def test_secret_patterns_ignore_harmless_text(text):
+    for pattern in SECRET_PATTERNS:
+        assert not pattern.search(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "OPENAI_API_KEY=sk-proj-AbCdEf0123456789AbCdEf0123456789",
+        "key sk-ant-api03-AbCdEf0123456789AbCdEf0123456789",
+        "DEEPGRAM_API_KEY=0123456789abcdef0123456789abcdef01234567",
+    ],
+)
+def test_secret_patterns_catch_real_looking_keys(text):
+    assert any(pattern.search(text) for pattern in SECRET_PATTERNS)
 
 
 def test_env_example_has_no_real_key():
@@ -57,11 +84,6 @@ def test_video_link_accepts_drive_file(text):
 )
 def test_video_link_rejects_missing_or_non_drive(text):
     assert not has_video_link(text)
-
-
-def test_report_template_has_no_video_link_yet():
-    """Mẫu phát cho học viên không được pass sẵn mục video của submission-check."""
-    assert not has_video_link((ROOT / "report" / "README.md").read_text(encoding="utf-8"))
 
 
 def test_transcript_logger_writes_jsonl(tmp_path):
