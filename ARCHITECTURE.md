@@ -112,7 +112,7 @@ trung bình cao hơn trong lần đo này.
 | --- | --- | --- |
 | Câu ngoài FAQ | Từ chối lịch sự và gợi ý chủ đề khác. | Retrieval offline nhận đúng hai câu ngoài phạm vi trong bộ mẫu. Câu hỏi giá vàng qua mic ảo nhận được lời từ chối và gợi ý hỏi về lab. |
 | STT nghe sai hoặc câu hỏi mơ hồ | Hỏi lại một câu ngắn để làm rõ. | Có quy tắc trong system prompt. Chưa thử bằng giọng nói. |
-| Người dùng chen ngang | Bot ngừng nói và nghe lượt mới khi bật `ALLOW_INTERRUPTIONS`. | Đã đối chiếu cấu hình. Chưa thử bằng giọng nói. |
+| Người dùng chen ngang | Bot ngừng nói và nghe lượt mới khi bật `ALLOW_INTERRUPTIONS`. | Đã thử bằng mic ảo trong demo. Transcript đánh dấu lượt bot đang nói là bị ngắt và có câu trả lời cho câu hỏi mới. |
 | Thiếu key hoặc provider lỗi | Kiểm tra cấu hình trước khi khởi động. Kiểm tra mã lỗi nếu provider trả lỗi khi chạy. | Đã quan sát HTTP 401 với một OpenAI key và HTTP 429 khi Flash-Lite TTS hết hạn mức. Chưa thử timeout. |
 | Người dùng im lặng | Bot chờ lượt mới sau lời chào. | Chưa thử bằng giọng nói. |
 

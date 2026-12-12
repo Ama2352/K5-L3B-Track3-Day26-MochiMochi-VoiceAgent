@@ -18,7 +18,7 @@ Link video: <dán link Google Drive vào đây>
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
 | Claude Code (Claude) | Soạn `knowledge/faq.md` từ chính văn Luật BHXH 2024 (đối chiếu từng điều được ghi trong mỗi mục); đề xuất tên agent, persona và lời chào trong `.env.example`; viết script kiểm tra tìm kiếm FAQ |
-| Codex (OpenAI) | Tích hợp các nhánh, cấu hình và kiểm tra DeepSeek/Gemini/Piper, chuẩn bị bộ thử qua mic ảo, chạy kiểm tra retrieval và cập nhật kiến trúc |
+| Codex (OpenAI) | Tích hợp các nhánh, cấu hình và kiểm tra DeepSeek/Gemini/Piper, chạy retrieval và kiểm thử WebRTC với đầu vào tổng hợp qua mic ảo, đối chiếu transcript, cập nhật tài liệu và quay demo từ web client |
 
 Không dùng AI thì ghi "Không sử dụng".
 
