@@ -23,14 +23,28 @@ class TranscriptLogger:
         if not text:
             return
         record = {
-            "ts": round(time.time(), 3),
-            "session": self.session_id,
             "role": role,
             "text": text,
             **extra,
         }
+        self._append(record)
+
+    def write_latency(self, user_stopped_ns: int, bot_started_ns: int) -> None:
+        self._append(
+            {
+                "role": "event",
+                "text": "",
+                "event": "latency",
+                "user_stopped_ns": user_stopped_ns,
+                "bot_started_ns": bot_started_ns,
+                "latency_ms": (bot_started_ns - user_stopped_ns) / 1_000_000,
+            }
+        )
+
+    def _append(self, record: dict[str, object]) -> None:
+        row = {"ts": round(time.time(), 3), "session": self.session_id, **record}
         with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def read_transcript(path: Path) -> list[dict]:

@@ -50,6 +50,17 @@ Transcript ghi thời điểm, mã phiên, vai trò và văn bản, cùng cờ �
 ngắt khi có. Audio và API key không được ghi vào transcript. Chỉ đưa trích đoạn đã bỏ thông tin cá
 nhân vào báo cáo đánh giá.
 
+**Bonus C.** Observer ghi một dòng `event=latency` cho mỗi lượt có phản hồi. Hai mốc
+`user_stopped_ns` và `bot_started_ns` là thời gian nano giây trên đồng hồ Pipecat, lấy lần
+lượt từ `UserStoppedSpeakingFrame` và `BotStartedSpeakingFrame`. Trường `latency_ms` là hiệu
+hai mốc đổi sang mili giây. Observer bỏ frame truyền lặp, lời bot nói khi chưa có lượt chờ phản
+hồi và lượt đã bị hủy.
+Phép đo bắt đầu khi Pipecat xác nhận kết thúc lượt và dừng lúc transport phát tín hiệu bot bắt
+đầu nói. Phép đo Web Audio ở mục 4 tính cả thời gian xác nhận lượt và đường truyền về trình duyệt.
+
+Chạy `voice-agent latency "logs/transcript-*.jsonl"` để xem số lượt, trung bình và p90. P90
+lấy mẫu ở vị trí làm tròn lên của 90% số điểm sau khi sắp xếp tăng dần.
+
 ## 4. Baseline và thí nghiệm tuning
 
 **CP1.** Sau khi `voice-agent check --online` thành công, kết nối client và hỏi năm câu trong

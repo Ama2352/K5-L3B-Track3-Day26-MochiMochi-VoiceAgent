@@ -21,9 +21,10 @@ mình, rồi tự viết.
 ## HoNguyenMinhSang-2A202603905
 
 - Phần việc đã làm: tích hợp FAQ và bộ 21 câu của QA, cấu hình DeepSeek, Gemini và Piper, kiểm tra
-  WebRTC với đầu vào mic ảo, so sánh ba ngưỡng retrieval và bốn cấu hình tuning.
+  WebRTC với đầu vào mic ảo, so sánh ba ngưỡng retrieval và bốn cấu hình tuning. Bổ sung observer
+  đo latency, lệnh tổng hợp và test cho Bonus C.
 - Commit / file chính: `b104cb9`, `ARCHITECTURE.md`, `src/voice_agent/config.py`,
-  `src/voice_agent/services.py`, `src/voice_agent/cli.py`.
+  `src/voice_agent/services.py`, `src/voice_agent/latency_observer.py`, `src/voice_agent/cli.py`.
 - Ghi chú kỹ thuật: ngưỡng 0,21 loại được lượt khớp nhầm về bảo hiểm y tế trong bộ eval offline.
 
 ## NguyenThaoQuyen-2A202603895

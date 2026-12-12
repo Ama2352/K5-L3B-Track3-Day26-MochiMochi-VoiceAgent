@@ -21,7 +21,7 @@ Bản quay dài 1 phút 15 giây. Câu hỏi được phát qua mic ảo, còn c
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
 | Claude Code (Claude) | Soạn `knowledge/faq.md` từ chính văn Luật BHXH 2024 (đối chiếu từng điều được ghi trong mỗi mục); đề xuất tên agent, persona và lời chào trong `.env.example`; viết script kiểm tra tìm kiếm FAQ |
-| Codex (OpenAI) | Tích hợp các nhánh, cấu hình và kiểm tra DeepSeek/Gemini/Piper, chạy retrieval và kiểm thử WebRTC với đầu vào tổng hợp qua mic ảo, đối chiếu transcript, cập nhật tài liệu và quay demo từ web client |
+| Codex (OpenAI) | Tích hợp các nhánh, cấu hình và kiểm tra DeepSeek/Gemini/Piper, chạy retrieval và kiểm thử WebRTC với đầu vào tổng hợp qua mic ảo, đối chiếu transcript, cập nhật tài liệu, quay demo từ web client, viết observer và test cho Bonus C |
 
 Không dùng AI thì ghi "Không sử dụng".
 
