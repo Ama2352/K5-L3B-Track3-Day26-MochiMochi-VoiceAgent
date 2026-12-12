@@ -11,7 +11,10 @@
 Dài 1–2 phút, có đủ: một câu trả lời đúng, một câu ngoài phạm vi bị từ chối, một lần ngắt lời bot.
 Đặt quyền *Bất kỳ ai có đường liên kết đều xem được*.
 
-Link video: <dán link Google Drive vào đây>
+Link video: [MochiMochi Day 26 — demo Voice Agent](https://drive.google.com/file/d/1LHp-Y_iuQUOaveU9pmz81eO2vdasCmDc/view?usp=sharing)
+
+Bản quay dài 1 phút 15 giây. Câu hỏi được phát qua mic ảo, còn câu trả lời và thao tác ngắt lời
+được ghi trực tiếp từ phiên WebRTC.
 
 ## Khai báo sử dụng AI
 
