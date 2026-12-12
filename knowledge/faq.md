@@ -4,7 +4,7 @@ Nguồn: Luật Bảo hiểm xã hội số 41/2024/QH15 (toàn văn trên Cổn
 Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời agent được phép dùng; cuối mục ghi căn cứ điều luật.
 
 ## BHXH tự nguyện là gì?
-BHXH tự nguyện là loại hình bảo hiểm xã hội do Nhà nước tổ chức. Công dân Việt Nam tự nguyện tham gia và tự chọn mức đóng, phương thức đóng phù hợp với thu nhập của mình. Căn cứ Điều 3 khoản 4.
+BHXH tự nguyện, tức bảo hiểm xã hội tự nguyện, là loại hình bảo hiểm xã hội do Nhà nước tổ chức. Công dân Việt Nam tự nguyện tham gia và tự chọn mức đóng, phương thức đóng phù hợp với thu nhập của mình. Căn cứ Điều 3 khoản 4.
 
 ## Ai được tham gia BHXH tự nguyện, từ bao nhiêu tuổi có thể đăng ký đóng?
 Người tham gia là công dân Việt Nam từ đủ 15 tuổi trở lên, không thuộc đối tượng tham gia BHXH bắt buộc, và không phải là người đang hưởng lương hưu, trợ cấp bảo hiểm xã hội hoặc trợ cấp hằng tháng. Căn cứ Điều 2 khoản 4.
@@ -27,7 +27,7 @@ Với phương thức 6 tháng một lần, đóng trong 4 tháng đầu của k
 ## Nhà nước có hỗ trợ tiền đóng BHXH tự nguyện không?
 Có. Chính phủ quy định mức hỗ trợ, đối tượng hỗ trợ và thời gian thực hiện chính sách hỗ trợ, tùy điều kiện kinh tế xã hội và khả năng ngân sách từng thời kỳ. Để biết mức hỗ trợ hiện hành, bạn nên hỏi cơ quan bảo hiểm xã hội. Căn cứ Điều 36 khoản 1 và Điều 6 khoản 5.
 
-## Muốn hưởng lương hưu khi tham gia BHXH tự nguyện cần đóng bao nhiêu năm?
+## Muốn hưởng lương hưu khi tham gia BHXH tự nguyện thì phải đóng bao nhiêu năm?
 Người tham gia được hưởng lương hưu khi đủ tuổi nghỉ hưu theo Bộ luật Lao động và có thời gian đóng bảo hiểm xã hội từ đủ 15 năm trở lên. Căn cứ Điều 98.
 
 ## Lương hưu hằng tháng được tính thế nào?
