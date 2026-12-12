@@ -67,8 +67,9 @@ câu trả lời qua WebRTC. STT đọc sai từ viết tắt BHXH trong lượt
 Trong lượt thử lại ở ngưỡng `0.21`, Chromium nhận được âm thanh cho câu hỏi định nghĩa. Nhật ký
 server ghi 2,56 giây từ lúc bộ gom lượt báo người dùng ngừng nói đến lúc transport báo bot bắt đầu
 nói. Đây là số đo trong pipeline, chưa gồm đoạn từ lúc dứt lời đến khi bộ gom lượt xác nhận và
-độ trễ phát ở trình duyệt. TTS sau đó trả HTTP 429 vì dự án chạm giới hạn 10 yêu cầu/ngày, nên
-chưa có một phiên trọn năm câu để điền bảng CP4.
+độ trễ phát ở trình duyệt. Mic ảo gửi năm câu và transcript ghi sáu lượt người dùng vì câu đầu
+bị tách đôi. Transcript ghi ba lượt trả lời. TTS trả HTTP 429 vì dự án chạm giới hạn 10 yêu
+cầu/ngày, nên chưa có đủ phản hồi giọng nói để điền bảng CP4.
 
 **CP4.** Giữ nguyên năm câu dưới đây, người nói, thứ tự, thiết bị, mạng và nội dung FAQ giữa các
 cấu hình. Khởi động lại agent mỗi lần đổi cấu hình. Đo từ lúc người dùng ngừng nói đến lúc nghe âm
