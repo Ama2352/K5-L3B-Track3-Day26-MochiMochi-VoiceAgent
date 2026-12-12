@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): <bạn điền>
+- Lớp (L3A / L3B): <bạn điền>
+- Domain đã chọn: Bảo hiểm xã hội tự nguyện, theo Luật Bảo hiểm xã hội số 41/2024/QH15 (toàn văn trên xaydungchinhsach.chinhphu.vn)
 
 ## Video demo
 
@@ -17,6 +17,14 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
+| Claude Code (Claude) | Soạn `knowledge/faq.md` từ chính văn Luật BHXH 2024 (đối chiếu từng điều được ghi trong mỗi mục); đề xuất tên agent, persona và lời chào trong `.env.example`; viết script kiểm tra tìm kiếm FAQ |
 
 Không dùng AI thì ghi "Không sử dụng".
+
+## Cấu hình agent đề xuất
+
+Các giá trị dưới đây đặt vào `.env` (không commit file `.env`):
+
+- `AGENT_NAME=Trợ lý BHXH tự nguyện`
+- `AGENT_GREETING=Xin chào, mình là trợ lý tư vấn bảo hiểm xã hội tự nguyện. Bạn muốn hỏi về mức đóng, phương thức đóng hay lương hưu?`
+- `AGENT_PERSONA=Bạn lịch sự, nói ngắn gọn, dễ hiểu; chỉ trả lời theo Luật Bảo hiểm xã hội 2024 và nhắc người dùng liên hệ cơ quan bảo hiểm xã hội khi cần xử lý hồ sơ cụ thể.`
