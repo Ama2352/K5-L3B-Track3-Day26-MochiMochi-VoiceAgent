@@ -66,7 +66,7 @@ class AgentConfig:
     tts_speed: float = 1.0
     tts_instructions: str = ""
 
-    vad_stop_secs: float = 0.6
+    vad_stop_secs: float = 0.2
     vad_confidence: float = 0.7
     allow_interruptions: bool = True
 
@@ -171,7 +171,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         tts_voice=get("TTS_VOICE", "marin"),
         tts_speed=_parse(errors, "TTS_SPEED", get("TTS_SPEED", "1.0"), float),
         tts_instructions=get("TTS_INSTRUCTIONS"),
-        vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.6"), float),
+        vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),
         vad_confidence=_parse(errors, "VAD_CONFIDENCE", get("VAD_CONFIDENCE", "0.7"), float),
         allow_interruptions=_parse_bool(errors, "ALLOW_INTERRUPTIONS", get("ALLOW_INTERRUPTIONS")),
         api_keys={p: get(name) for p, name in API_KEY_ENV.items()},

@@ -36,7 +36,7 @@ flowchart LR
 | 🎙️ STT | OpenAI `gpt-4o-transcribe` | `AGENT_LANGUAGE=vi` | Nghe tốt tên riêng như "LIB-STUDENT" hơn Deepgram trong thử nghiệm #3 |
 | 🧠 LLM | OpenAI `gpt-4.1-mini` | `temperature=0.2`, `max_tokens=150` | Token đầu nhanh; temperature thấp để bám tài liệu |
 | 🔊 TTS | OpenAI `gpt-realtime-2.1-mini` | `voice=marin`, `speed=1.0` | Giọng tiếng Việt rõ; 1.1 nghe hơi gấp |
-| ⏱️ VAD | Silero | `stop_secs=0.8`, `confidence=0.7` | 0.6 cắt lời khi sinh viên ngập ngừng (xem mục 4) |
+| ⏱️ VAD | Silero | `stop_secs=0.8`, `confidence=0.7` | mặc định 0.2 cắt lời khi sinh viên ngập ngừng (xem mục 4) |
 | 📚 Knowledge base | 15 mục, từ nội quy thư viện | `KB_TOP_K=2`, `KB_MIN_SCORE=0.2` | Top 2 đủ ngữ cảnh, prompt ngắn hơn |
 
 ## 3. Grounding và an toàn

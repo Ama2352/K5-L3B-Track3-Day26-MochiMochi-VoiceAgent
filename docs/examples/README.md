@@ -12,6 +12,8 @@ trình bày trước khi làm bài của mình.
 
 ## Chạy thử bài mẫu (không cần sửa file nào)
 
+Bash (macOS / Linux):
+
 ```bash
 # Đánh giá retrieval offline — không cần API key
 KNOWLEDGE_PATH=docs/examples/faq.example.md \
@@ -22,6 +24,20 @@ KNOWLEDGE_PATH=docs/examples/faq.example.md \
 AGENT_NAME="Thủ thư ảo" \
 AGENT_GREETING="Chào bạn, mình là thủ thư ảo. Bạn cần hỏi gì về thư viện?" \
   voice-agent run
+```
+
+PowerShell (Windows): đặt biến bằng `$env:` trước khi chạy lệnh. Biến chỉ có hiệu lực trong cửa sổ PowerShell đó.
+
+```powershell
+$env:KNOWLEDGE_PATH = "docs/examples/faq.example.md"
+voice-agent eval --path docs/examples/questions.example.json
+
+$env:AGENT_NAME = "Thủ thư ảo"
+$env:AGENT_GREETING = "Chào bạn, mình là thủ thư ảo. Bạn cần hỏi gì về thư viện?"
+voice-agent run
+
+# Xong thì xoá biến để lần chạy sau dùng lại .env
+Remove-Item Env:KNOWLEDGE_PATH, Env:AGENT_NAME, Env:AGENT_GREETING
 ```
 
 ## Cách viết knowledge base để agent tìm đúng

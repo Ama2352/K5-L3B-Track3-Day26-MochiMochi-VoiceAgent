@@ -6,10 +6,10 @@ Mỗi lần chỉ đổi **một** tham số, hỏi lại cùng bộ câu, ghi k
 ## Độ trễ (latency)
 
 ```text
-latency ≈ VAD_STOP_SECS + STT + LLM (token đầu + tool call) + TTS (âm thanh đầu) + mạng
+latency ≈ chờ hết lượt (VAD_STOP_SECS + smart-turn) + STT + LLM (token đầu + tool call) + TTS (âm thanh đầu) + mạng
 ```
 
-Hình dưới là **ví dụ minh hoạ** một lượt trả lời mất khoảng 2 giây (số của bạn sẽ khác — hãy đo):
+Hình dưới là **ví dụ minh hoạ** một lượt trả lời mất khoảng 1,6 giây (số của bạn sẽ khác — hãy đo):
 
 ```mermaid
 gantt
@@ -17,14 +17,14 @@ gantt
     dateFormat x
     axisFormat %S.%L s
     section ⏱️ Chờ
-    VAD chờ im lặng 0.6s          : 0, 600
+    VAD chờ im lặng 0.2s          : 0, 200
     section 🧠 Hiểu
-    STT 0.3s                      : 600, 900
-    LLM chọn tool 0.35s           : 900, 1250
-    search_knowledge ~0s          : 1250, 1270
-    LLM token đầu 0.4s            : 1270, 1670
+    STT 0.3s                      : 200, 500
+    LLM chọn tool 0.35s           : 500, 850
+    search_knowledge ~0s          : 850, 870
+    LLM token đầu 0.4s            : 870, 1270
     section 🔊 Nói
-    TTS âm thanh đầu 0.3s         : 1670, 1970
+    TTS âm thanh đầu 0.3s         : 1270, 1570
 ```
 
 Đọc hình: **VAD và LLM chiếm phần lớn**. Vì vậy hai núm vặn hiệu quả nhất là `VAD_STOP_SECS`
@@ -40,13 +40,13 @@ quadrantChart
     quadrant-3 "Tệ nhất"
     quadrant-4 "Nhanh nhưng hay cắt lời"
     "1.0s": [0.25, 0.85]
-    "0.6s (mặc định)": [0.55, 0.6]
-    "0.3s": [0.85, 0.25]
+    "0.6s": [0.55, 0.6]
+    "0.2s (mặc định)": [0.85, 0.25]
 ```
 
 | Tham số | Tác động | Gợi ý thử |
 | --- | --- | --- |
-| `VAD_STOP_SECS` | Chờ im lặng bao lâu mới coi là nói xong. Nhỏ: nhanh, dễ cắt lời. Lớn: chậm, tự nhiên hơn khi ngập ngừng | 0.3 / 0.6 / 1.0 |
+| `VAD_STOP_SECS` | Im lặng bao lâu thì Pipecat bắt đầu kiểm tra "người dùng đã nói xong chưa" (mô hình smart-turn quyết định cuối cùng; nếu cho là chưa xong, bot chờ thêm). Nhỏ: nhanh, dễ cắt lời. Lớn: chậm, tự nhiên hơn khi ngập ngừng. Mặc định 0.2 là giá trị Pipecat khuyến nghị; giá trị khác gây cảnh báo `differs from the recommended default` trong log (không phải lỗi) | 0.2 / 0.6 / 1.0 |
 | `LLM_MODEL` | Model nhỏ ra token đầu nhanh hơn | `gpt-4.1-mini` vs `gpt-4.1` |
 | `LLM_MAX_TOKENS` | Câu trả lời dài → nói lâu, tốn tiền | 150 / 300 |
 | `KB_TOP_K` | Nhiều kết quả → prompt dài hơn, chậm hơn một chút | 1 / 3 |

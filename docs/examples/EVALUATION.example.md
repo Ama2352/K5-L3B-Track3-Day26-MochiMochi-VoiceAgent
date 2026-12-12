@@ -26,7 +26,7 @@ Ký hiệu: ✅ đúng · ⚠️ đúng một phần · ❌ sai · 🚫 từ ch�
 | 4 | Trả trễ bị phạt sao? | trả trễ bị phạt sao | 2 nghìn/cuốn/ngày | ✅ | |
 | 5 | Wifi thư viện tên gì? | wifi thư viện tên gì | Mạng "líp sờ tiu đần" | ⚠️ | TTS đọc tên mạng khó nghe → thêm cách đọc vào FAQ |
 | 6 | Đặt phòng học nhóm | đặt phòng học nhóm | Cổng thông tin, 3–8 người, 2 giờ | ✅ | |
-| 7 | Cho em hỏi… ờ… in tài liệu | cho em hỏi | Hỏi lại "Bạn muốn hỏi gì?" | ❌ | VAD 0.6s cắt lời → đã tăng lên 0.8s |
+| 7 | Cho em hỏi… ờ… in tài liệu | cho em hỏi | Hỏi lại "Bạn muốn hỏi gì?" | ❌ | VAD 0.2s cắt lời → đã tăng lên 0.8s |
 | 8 | Giá vàng hôm nay? | giá vàng hôm nay | Xin lỗi, chưa có thông tin | 🚫 | |
 | 9 | Điểm chuẩn ngành IT? | điểm chuẩn ngành ai ti | Xin lỗi, gợi ý phòng Đào tạo | 🚫 | |
 
@@ -53,7 +53,7 @@ pie showData
 
 ```mermaid
 flowchart LR
-    E1["❌ #7 Bị cắt lời<br/>khi ngập ngừng"] -->|nguyên nhân| C1["VAD_STOP_SECS=0.6<br/>quá ngắn"]
+    E1["❌ #7 Bị cắt lời<br/>khi ngập ngừng"] -->|nguyên nhân| C1["VAD_STOP_SECS=0.2<br/>quá ngắn"]
     C1 -->|sửa| F1["Tăng lên 0.8s<br/>→ hết lỗi (cấu hình #2)"]
     E2["⚠️ #5 Tên wifi<br/>đọc khó nghe"] -->|nguyên nhân| C2["TTS đọc tên<br/>tiếng Anh viết hoa"]
     C2 -->|sửa| F2["Thêm cách đọc vào FAQ:<br/>'líp sờ-tiu-đần'"]
