@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import re
 
+import pytest
+
+from voice_agent.cli import has_video_link
 from voice_agent.transcript import TranscriptLogger, read_transcript
 
 from .conftest import ROOT
@@ -30,6 +33,35 @@ def test_no_secret_in_tracked_sources():
         text = path.read_text(encoding="utf-8")
         for pattern in SECRET_PATTERNS:
             assert not pattern.search(text), f"Có thể lộ secret trong {path}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Video: https://drive.google.com/file/d/1AbC_dEf-123/view?usp=sharing",
+        "[demo](https://drive.google.com/open?id=1AbC_dEf-123)",
+    ],
+)
+def test_video_link_accepts_drive_file(text):
+    assert has_video_link(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "",
+        "Link video: <dán link Google Drive vào đây>",
+        "https://drive.google.com/file/d/<id>/view",
+        "https://youtu.be/1AbC_dEf-123",
+    ],
+)
+def test_video_link_rejects_missing_or_non_drive(text):
+    assert not has_video_link(text)
+
+
+def test_report_template_has_no_video_link_yet():
+    """Mẫu phát cho học viên không được pass sẵn mục video của submission-check."""
+    assert not has_video_link((ROOT / "report" / "README.md").read_text(encoding="utf-8"))
 
 
 def test_transcript_logger_writes_jsonl(tmp_path):
