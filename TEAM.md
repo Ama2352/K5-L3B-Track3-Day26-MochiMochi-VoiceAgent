@@ -11,7 +11,7 @@ Lớp (L3A / L3B): L3B
 | --- | --- | --- | --- | --- |
 | 1 | Hồ Nguyễn Minh Sang | 2A202603905 | Trưởng nhóm | Baseline, tuning, kiến trúc, tích hợp và code bonus C |
 | 2 | Nguyễn Thảo Quyên | 2A202603895 | Thành viên | FAQ, cấu hình nhận diện agent, demo và báo cáo nộp |
-| 3 | | | Thành viên | Bộ câu hỏi, đánh giá giọng nói và số liệu trước/sau bonus |
+| 3 | Vũ Ngọc Quỳnh Anh | 2A202603875 | Thành viên | Bộ câu hỏi, đánh giá giọng nói và số liệu trước/sau bonus |
 
 ## Phần cá nhân
 
@@ -32,8 +32,8 @@ mình, rồi tự viết.
 - Commit / file chính: `knowledge/faq.md`, `report/README.md`; commit `088556d` và `0f5a9c1` (PR #1 của fork đã merge).
 - Điều học được: mỗi câu trả lời cần gắn với một điều luật cụ thể, và tiêu đề FAQ quyết định khả năng tìm kiếm. Một tiêu đề dài với nhiều từ có thể kéo các câu hỏi ngắn sang mục khác.
 
-## HoVaTen-MSSV
+## VuNgocQuynhAnh-2A202603875
 
-- Phần việc đã làm:
-- Commit / file chính:
-- Điều học được:
+- Phần việc đã làm: QA. Lập bộ 21 câu đánh giá trong `eval/questions.json` (17 câu trong phạm vi, 4 câu ngoài phạm vi); soạn quy ước chấm và bảng so sánh latency trong `docs/EVALUATION.md`; chạy đánh giá retrieval offline (20/21 ở ngưỡng 0,20) và phân tích 3 lỗi.
+- Commit / file chính: `eval/questions.json`, `docs/EVALUATION.md`; commit `9d70876` và `cdf9eec` (PR #2 đã merge).
+- Điều học được: tìm kiếm theo từ khóa phụ thuộc vào cách đặt tiêu đề FAQ; câu ngoài phạm vi nhưng gần domain (bảo hiểm y tế) vẫn có thể khớp nhầm khi ngưỡng điểm thấp.
