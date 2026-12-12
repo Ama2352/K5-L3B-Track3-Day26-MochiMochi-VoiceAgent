@@ -90,25 +90,36 @@ Các điểm phát hiện khi chạy giọng nói:
 
 ## 5. Trước/sau bonus C (đo latency tự động)
 
-Cùng **5 câu** đã chọn trước, cùng cấu hình chốt trong `ARCHITECTURE.md`, cùng người hỏi.
-Hai phép đo có mốc khác nhau nên ghi riêng, không trộn:
+Chạy lại đúng năm tệp âm thanh CP4 qua mic ảo Chromium, cùng thứ tự và cấu hình chốt
+`VAD_STOP_SECS=0.6`, `LLM_MAX_TOKENS=300` và `KB_MIN_SCORE=0.21`. Cột trước lấy từ lượt đo
+cấu hình 1 ở CP4. Hai cột sau lấy từ phiên chạy WebRTC có observer.
 
-- **Đo bằng tai (thủ công)**: từ lúc người hỏi nói xong đến lúc nghe tiếng bot đầu tiên (CP4–CP5).
-- **Observer Pipecat**: từ `UserStoppedSpeakingFrame` đến `BotStartedSpeakingFrame`,
-  tính bằng `voice-agent latency logs/transcript-*.jsonl`.
+- **Web Audio:** từ mẫu âm cuối của đầu vào đến âm đầu tiên nhận tại trình duyệt.
+- **Observer Pipecat:** từ `UserStoppedSpeakingFrame` đến `BotStartedSpeakingFrame`.
 
-| # | Câu hỏi | Đo bằng tai (s) | Observer (s) | Chênh lệch (s) |
+| # | Câu hỏi | Web Audio trước (s) | Web Audio sau (s) | Observer sau (s) |
 | --- | --- | --- | --- | --- |
-| 1 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
-| 2 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
-| 3 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
-| 4 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
-| 5 | Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+| 1 | Bảo hiểm xã hội tự nguyện nghĩa là gì? | 9,701 | 8,711 | 1,969 |
+| 2 | Mức đóng BHXH tự nguyện là bao nhiêu phần trăm thu nhập? | 4,204 | 3,045 | 1,297 |
+| 3 | Có những phương thức đóng BHXH tự nguyện nào? | 4,478 | 3,389 | 1,735 |
+| 4 | Cho mình hỏi… ờ… hồ sơ đăng ký tham gia BHXH tự nguyện gồm những gì? | 3,785 | 2,573 | 1,016 |
+| 5 | Giá vàng hôm nay bao nhiêu? | 1,754 | 3,978 | 2,954 |
 
-| Chỉ số | Trước bonus (đo tay) | Sau bonus (CLI) |
-| --- | --- | --- |
-| Latency trung bình (s) | Chưa đo | Chưa đo |
-| Latency p90 (s) | không đo | Chưa đo |
-| Số câu trả lời đúng /5 | Chưa đo | Chưa đo |
+| Chỉ số | Web Audio trước | Web Audio sau | Observer sau |
+| --- | --- | --- | --- |
+| Latency trung bình (s) | 4,784 | 4,339 | 1,794 |
+| Latency p90 (s, nearest-rank) | 9,701 | 8,711 | 2,954 |
+| Số câu trả lời đúng | 4/5 | 4/5 | Cùng phiên với cột Web Audio sau |
 
-Phần tùy chọn. Chưa chạy phép đo trước/sau bằng observer.
+CLI đọc được đúng năm lượt từ transcript phiên chạy:
+
+```text
+Latency: 5 lượt
+Trung bình: 1794.20 ms
+P90: 2954.00 ms
+```
+
+Ở cả hai lần chạy, STT nghe BHXH thành BHYT ở câu 4 và bot từ chối. Số đo của observer ngắn
+hơn vì bắt đầu sau khi Pipecat xác nhận người dùng hết lượt và dừng trước khi âm thanh đến
+trình duyệt. Chênh lệch 0,445 giây giữa hai lần đo Web Audio chỉ là quan sát trên năm lượt.
+Observer giúp ghi số đo tự động. Chưa có đủ dữ liệu để kết luận tốc độ đã cải thiện.
