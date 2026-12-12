@@ -6,15 +6,16 @@ Module này thuần Python, không import Pipecat, để test nhanh và không c
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-LLM_PROVIDERS = ("openai", "anthropic")
-STT_PROVIDERS = ("openai", "deepgram")
-TTS_PROVIDERS = ("openai", "cartesia")
+LLM_PROVIDERS = ("openai", "anthropic", "deepseek")
+STT_PROVIDERS = ("openai", "deepgram", "gemini")
+TTS_PROVIDERS = ("openai", "cartesia", "gemini", "piper")
 
 # Provider -> biến môi trường chứa API key.
 API_KEY_ENV = {
@@ -22,15 +23,20 @@ API_KEY_ENV = {
     "anthropic": "ANTHROPIC_API_KEY",
     "deepgram": "DEEPGRAM_API_KEY",
     "cartesia": "CARTESIA_API_KEY",
+    "deepseek": "DEEPSEEK_API_KEY",
+    "gemini": "GOOGLE_API_KEY",
 }
 
 DEFAULT_MODELS = {
     ("llm", "openai"): "gpt-4.1-mini",
     ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
+    ("llm", "deepseek"): "deepseek-flash",
     ("stt", "openai"): "gpt-4o-transcribe",
     ("stt", "deepgram"): "nova-3",
+    ("stt", "gemini"): "gemini-3.5-transcribe-live",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
     ("tts", "cartesia"): "",  # để Pipecat chọn mặc định
+    ("tts", "gemini"): "gemini-3.8-flash-lite-tts",
 }
 
 PLACEHOLDER_KEYS = {"", "sk-replace_me", "replace_me"}
@@ -80,7 +86,8 @@ class AgentConfig:
         return explicit or DEFAULT_MODELS.get((kind, provider), "")
 
     def required_providers(self) -> set[str]:
-        return {self.llm_provider, self.stt_provider, self.tts_provider}
+        """Return the selected providers that require API keys."""
+        return {self.llm_provider, self.stt_provider, self.tts_provider} & API_KEY_ENV.keys()
 
     def api_key(self, provider: str) -> str:
         return self.api_keys.get(provider, "")
@@ -105,6 +112,8 @@ class AgentConfig:
             errors.append(f"KNOWLEDGE_PATH không tồn tại: {self.knowledge_path}")
         if self.tts_provider == "cartesia" and not _looks_like_uuid(self.tts_voice):
             errors.append("TTS_VOICE với cartesia phải là voice id dạng UUID")
+        if self.tts_provider == "piper" and not re.fullmatch(r"[A-Za-z0-9_-]+", self.tts_voice):
+            errors.append("TTS_VOICE với piper phải là mã giọng, ví dụ vi_VN-vais1000-medium")
 
         for provider in sorted(self.required_providers()):
             env_name = API_KEY_ENV.get(provider)
@@ -151,6 +160,8 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
     if not knowledge.is_absolute():
         knowledge = PROJECT_ROOT / knowledge
 
+    tts_provider = get("TTS_PROVIDER", "openai").lower() or "openai"
+    default_voice = {"gemini": "Kore", "piper": "vi_VN-vais1000-medium"}.get(tts_provider, "marin")
     cfg = AgentConfig(
         agent_name=get("AGENT_NAME", "Trợ lý Day 26"),
         language=get("AGENT_LANGUAGE", "vi") or "vi",
@@ -166,9 +177,9 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         llm_max_tokens=_parse(errors, "LLM_MAX_TOKENS", get("LLM_MAX_TOKENS", "300"), int),
         stt_provider=get("STT_PROVIDER", "openai").lower() or "openai",
         stt_model=get("STT_MODEL"),
-        tts_provider=get("TTS_PROVIDER", "openai").lower() or "openai",
+        tts_provider=tts_provider,
         tts_model=get("TTS_MODEL"),
-        tts_voice=get("TTS_VOICE", "marin"),
+        tts_voice=get("TTS_VOICE", default_voice),
         tts_speed=_parse(errors, "TTS_SPEED", get("TTS_SPEED", "1.0"), float),
         tts_instructions=get("TTS_INSTRUCTIONS"),
         vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),

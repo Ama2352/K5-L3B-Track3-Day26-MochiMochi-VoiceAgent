@@ -2,7 +2,7 @@
 
 Muốn thêm provider mới: thêm nhánh trong hàm tương ứng, thêm tên vào
 ``*_PROVIDERS`` trong config.py, thêm API key vào ``API_KEY_ENV`` và viết test.
-Constructor của Pipecat không mở kết nối mạng, nên test được với key giả.
+Các provider API khởi tạo được bằng key giả. Piper tải model nếu bộ nhớ đệm chưa có.
 """
 
 from __future__ import annotations
@@ -42,6 +42,13 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "gemini":
+        from pipecat.services.google.gemini_live.stt import GeminiSTTService
+
+        return GeminiSTTService(
+            api_key=cfg.api_key("gemini"),
+            settings=GeminiSTTService.Settings(model=model, languages=[_language(cfg.language)]),
+        )
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 
@@ -65,6 +72,13 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
         return AnthropicLLMService(
             api_key=cfg.api_key("anthropic"),
             settings=AnthropicLLMService.Settings(**common),
+        )
+    if cfg.llm_provider == "deepseek":
+        from pipecat.services.deepseek.llm import DeepSeekLLMService
+
+        return DeepSeekLLMService(
+            api_key=cfg.api_key("deepseek"),
+            settings=DeepSeekLLMService.Settings(**common),
         )
     raise ValueError(f"LLM provider không hỗ trợ: {cfg.llm_provider}")
 
@@ -94,6 +108,21 @@ def build_tts(cfg: AgentConfig):
             settings=CartesiaTTSService.Settings(
                 **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
             ),
+        )
+    if cfg.tts_provider == "gemini":
+        from pipecat.services.google.tts import GeminiTTSService
+
+        return GeminiTTSService(
+            api_key=cfg.api_key("gemini"),
+            settings=GeminiTTSService.Settings(
+                **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
+            ),
+        )
+    if cfg.tts_provider == "piper":
+        from pipecat.services.piper.tts import PiperTTSService
+
+        return PiperTTSService(
+            settings=PiperTTSService.Settings(voice=cfg.tts_voice, length_scale=1 / cfg.tts_speed),
         )
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")
 
