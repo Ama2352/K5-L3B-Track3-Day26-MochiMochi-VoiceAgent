@@ -10,8 +10,8 @@ Lớp (L3A / L3B): L3B
 | STT | Họ tên | MSSV | Vai trò | Phần việc chính |
 | --- | --- | --- | --- | --- |
 | 1 | Hồ Nguyễn Minh Sang | 2A202603905 | Trưởng nhóm | Baseline, tuning, kiến trúc, tích hợp và code bonus C |
-| 2 | Nguyễn Thảo Quyên | 2A202603895 | Thành viên | FAQ, cấu hình nhận diện agent, demo và báo cáo nộp |
-| 3 | QA | | Thành viên | Bộ câu hỏi, đánh giá giọng nói và số liệu trước/sau bonus |
+| 2 | | | Thành viên | FAQ, cấu hình nhận diện agent, demo và báo cáo nộp |
+| 3 | | | Thành viên | Bộ câu hỏi, đánh giá giọng nói và số liệu trước/sau bonus |
 
 ## Phần cá nhân
 

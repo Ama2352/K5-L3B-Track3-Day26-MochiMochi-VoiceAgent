@@ -2,8 +2,8 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm): <bạn điền>
-- Lớp (L3A / L3B): <bạn điền>
+- Tên nhóm: MochiMochi
+- Lớp (L3A / L3B): L3B
 - Domain đã chọn: Bảo hiểm xã hội tự nguyện, theo Luật Bảo hiểm xã hội số 41/2024/QH15 (toàn văn trên xaydungchinhsach.chinhphu.vn)
 
 ## Video demo
